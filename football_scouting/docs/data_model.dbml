@@ -1,0 +1,120 @@
+Table dim_league  {
+  league_id   bigint [pk, note: 'API-Football league id']
+  league_name string
+  league_type string [note: 'League / Cup']
+  country_name string
+  logo_url    string
+  flag_url    string
+  region      string [note: 'Europe, South America, North America, ...']
+  Note: 'One row per league. Deduplicated with MAX_BY(..., ingested_at).'
+}
+
+Table dim_team  {
+  team_id        bigint [pk]
+  team_name      string
+  team_code      string
+  country        string
+  founded        int
+  logo_url       string
+  venue_name     string
+  venue_city     string
+  venue_capacity int
+  Note: 'One row per team.'
+}
+
+Table dim_player {
+  player_id     bigint [pk]
+  player_name   string
+  first_name    string
+  last_name     string
+  birth_date    date
+  age           bigint [note: 'Calculated from birth_date']
+  birth_country string
+  nationality   string
+  height_cm     int
+  weight_kg     int
+  position      string [note: 'Position in the newest season']
+  photo_url     string
+  Note: 'One row per player.'
+}
+
+
+Table dim_season  {
+  league_id    bigint [pk]
+  season       int    [pk, note: 'Start year, e.g. 2023']
+  start_date   date
+  end_date     date
+  is_current   boolean
+  season_label string [note: '"2023/24", or "2023" for calendar-year leagues']
+  Note: 'One row per league and season.'
+}
+
+
+// ----------------------------------------------------------------------------
+// FACTS
+// ----------------------------------------------------------------------------
+
+Table fct_player_season [headercolor: #E67E22] {
+  player_id           bigint [pk]
+  team_id             bigint [pk]
+  league_id           bigint [pk]
+  season              int    [pk]
+  position            string
+  appearances         int
+  starts              int
+  minutes_played      int
+  goals               int
+  assists             int
+  shots               int
+  shots_on_target     int
+  passes              int
+  key_passes          int
+  tackles             int
+  interceptions       int
+  duels               int
+  duels_won           int
+  dribble_attempts    int
+  successful_dribbles int
+  saves               int
+  goals_conceded      int
+  yellow_cards        int
+  red_cards           int
+  rating              double 
+  accurate_passes     int [note:  API average per match x appearances']
+  Note: ' one row per player + team + league + season.'
+}
+
+Table fct_match [headercolor: #E67E22] {
+  match_id       bigint [pk, note: 'API-Football fixture id']
+  league_id      bigint
+  season         int
+  round          string
+  match_date     date
+  match_datetime timestamp
+  home_team_id   bigint
+  away_team_id   bigint
+  home_goals     int
+  away_goals     int
+  status         string  [note: 'NS, 1H, HT, 2H, FT, AET, PEN, ...']
+  is_finished    boolean
+  result         string  [note: 'HOME_WIN / DRAW / AWAY_WIN (NULL if not finished)']
+  venue_name     string
+  referee        string
+  Note: ' one row per match (newest download of each match).'
+}
+
+// ----------------------------------------------------------------------------
+// RELATIONSHIPS  (many-to-one:  fact  >  dimension)
+// ----------------------------------------------------------------------------
+
+Ref: dim_season.league_id > dim_league.league_id
+
+Ref: fct_player_season.player_id > dim_player.player_id
+Ref: fct_player_season.team_id   > dim_team.team_id
+Ref: fct_player_season.league_id > dim_league.league_id
+Ref: fct_player_season.(league_id, season) > dim_season.(league_id, season)
+
+Ref: fct_match.home_team_id > dim_team.team_id
+Ref: fct_match.away_team_id > dim_team.team_id
+Ref: fct_match.league_id    > dim_league.league_id
+Ref: fct_match.(league_id, season) > dim_season.(league_id, season)
