@@ -19,6 +19,7 @@ Table dim_team  {
   venue_name     string
   venue_city     string
   venue_capacity int
+  is_inferred    boolean [note: 'true = team not in the API team lists, only known from player stats (name only)']
   Note: 'One row per team.'
 }
 
@@ -28,7 +29,7 @@ Table dim_player {
   first_name    string
   last_name     string
   birth_date    date
-  age           bigint [note: 'Calculated from birth_date']
+  age           bigint [note: 'Calculated from birth_date; NULL if outside 14-50 (wrong birth date in the API)']
   birth_country string
   nationality   string
   height_cm     int
@@ -54,7 +55,7 @@ Table dim_season  {
 // FACTS
 // ----------------------------------------------------------------------------
 
-Table fct_player_season [headercolor: #E67E22] {
+Table fct_player_season  {
   player_id           bigint [pk]
   team_id             bigint [pk]
   league_id           bigint [pk]
@@ -84,7 +85,7 @@ Table fct_player_season [headercolor: #E67E22] {
   Note: ' one row per player + team + league + season.'
 }
 
-Table fct_match [headercolor: #E67E22] {
+Table fct_match  {
   match_id       bigint [pk, note: 'API-Football fixture id']
   league_id      bigint
   season         int
