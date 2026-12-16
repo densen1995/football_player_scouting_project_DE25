@@ -1,0 +1,7 @@
+# Databricks runs this command when the app starts.
+command: ["streamlit", "run", "app.py"]
+
+env:
+  # The SQL Warehouse is added to the app as a resource with the key "sql-warehouse"
+  - name: DATABRICKS_WAREHOUSE_ID
+    valueFrom: sql-warehouse
