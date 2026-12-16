@@ -1,0 +1,38 @@
+# CI = Continuous Integration.
+# Every push / pull request to GitHub runs these checks automatically.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check-code:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v4
+
+      - name: Install Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install tools
+        run: pip install ruff -r dashboard/requirements.txt
+
+      
+      # spark, dbutils and display exist inside Databricks, so we tell ruff about them
+      
+      # Notebooks (.ipynb) contain SQL cells, so they are skipped.
+      - name: Lint Python code
+        run: >
+          ruff check . --line-length 120 --select E4,E7,E9,F --extend-exclude "*.ipynb"
+          --config "builtins = ['spark', 'dbutils', 'display']"
+
+      - name: Check the dashboard compiles (app.py, pages, components, utils)
+        run: python -m compileall -q dashboard
+
+      - name: Check no secrets file was committed
+        run: test ! -f dashboard/.streamlit/secrets.toml
