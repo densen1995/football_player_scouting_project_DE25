@@ -1,8 +1,8 @@
 """Small helpers that turn values into nice text for the screen."""
 
 import unicodedata
-import pandas as pd
 
+import pandas as pd
 from constants import NO_PHOTO
 
 
@@ -50,11 +50,9 @@ def simplify(text):
 
 
 def season_formatter(df):
-    """Return a function for selectbox format_func: season (2023) -> label from the data.
+    """Returns a function for selectbox format_func: season (2023) -> label from the data."""
 
-    The label comes from the gold column season_label: '2023/24' for European leagues, '2023' for
-    calendar-year leagues like MLS. If the table has both kinds for one season, both are shown.
-    """
+   
     labels = {}
     if "season_label" in df.columns:
         for season, group in df.dropna(subset=["season"]).groupby("season"):
@@ -66,6 +64,7 @@ def season_formatter(df):
         return labels.get(int(season), str(season))
 
     return format_season
+
 
 def number(value):
     """11850 -> '11,850', empty -> '-'."""

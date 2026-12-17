@@ -1,4 +1,4 @@
-"""Top of the Player profile page: big photo + basic information."""
+"""Top of the Player profile page."""
 
 import streamlit as st
 
