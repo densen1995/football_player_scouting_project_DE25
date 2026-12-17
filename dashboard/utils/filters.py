@@ -3,6 +3,7 @@
 from dataclasses import dataclass, field
 
 from constants import AGE_MAX, AGE_MIN
+from utils.formatting import simplify
 
 
 @dataclass
@@ -18,11 +19,13 @@ class SearchFilters:
     min_appearances: int = 0
     min_pass_accuracy: int = 0
 
+
 def matches_name(players, search):
     """True for players whose short name ('J. Bellingham') or full name ('Jude ... Bellingham') contains
-    every typed word. 'jude bellingham', (without accent) all work."""
-    full_name = players["full_name"] if "full_name" in players.columns else ""
-    names = (players["player_name"].fillna("") + " " + full_name.fillna("")).map(simplify)
+    every typed word. 'jude bellingham', 'Bellingham', (without accent) all work."""
+    # full_name only exists after the pipeline has run with the new mart - until then, search the short name only
+    full_name = players["full_name"].fillna("") if "full_name" in players.columns else ""
+    names = (players["player_name"].fillna("") + " " + full_name).map(simplify)
     match = names == names  # all True
     for word in simplify(search).split():
         match &= names.str.contains(word, regex=False)

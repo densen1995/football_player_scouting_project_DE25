@@ -1,5 +1,6 @@
 """Small helpers that turn values into nice text for the screen."""
 
+import unicodedata
 import pandas as pd
 
 from constants import NO_PHOTO
