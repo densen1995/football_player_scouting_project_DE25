@@ -18,12 +18,22 @@ class SearchFilters:
     min_appearances: int = 0
     min_pass_accuracy: int = 0
 
+def matches_name(players, search):
+    """True for players whose short name ('J. Bellingham') or full name ('Jude ... Bellingham') contains
+    every typed word. 'jude bellingham', (without accent) all work."""
+    full_name = players["full_name"] if "full_name" in players.columns else ""
+    names = (players["player_name"].fillna("") + " " + full_name.fillna("")).map(simplify)
+    match = names == names  # all True
+    for word in simplify(search).split():
+        match &= names.str.contains(word, regex=False)
+    return match
+
 
 def filter_players(players, filters):
     """Apply the filters one by one. Best rated players with the most minutes come first."""
     result = players[players["season"] == filters.season]
     if filters.name:
-        result = result[result["player_name"].str.contains(filters.name, case=False, na=False, regex=False)]
+        result = result[result["player_name"].str.contains(filters.name)]
     if filters.regions:
         result = result[result["region"].isin(filters.regions)]
     if filters.leagues:

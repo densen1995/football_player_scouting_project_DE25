@@ -9,7 +9,7 @@ from utils.formatting import season_formatter
 
 def search_filters(players):
     """Show the filter widgets and return the chosen values as SearchFilters."""
-    name = st.text_input("Search player by name", placeholder="e.g. Saka")
+    name = st.text_input("Search player by name", placeholder="e.g. Jude, Bellingham or J. Bellingham")
 
     with st.expander("Scouting filters", expanded=True):
         col1, col2, col3 = st.columns(3)

@@ -25,9 +25,27 @@ def percent(value):
 
 
 def player_labels(players):
-    """{player_id: 'Player Name (Team)'} based on each player's newest season."""
+    """{player_id: 'J. Bellingham (Real Madrid) - Jude Victor William Bellingham'} from each player's newest season.
+
+    The full name is added so you can type a first name like 'Jude' in the player dropdowns.
+    """
     newest = players.sort_values("season").drop_duplicates("player_id", keep="last")
-    return {row["player_id"]: f"{row['player_name']} ({row['team_name']})" for row in newest.to_dict("records")}
+    labels = {}
+    for row in newest.to_dict("records"):
+        label = f"{row['player_name']} ({row['team_name']})"
+        full_name = row.get("full_name")
+        if isinstance(full_name, str) and full_name and full_name != row["player_name"]:
+            label += f" - {full_name}"
+        labels[row["player_id"]] = label
+    return labels
+
+
+def simplify(text):
+    """Text for searching: lower case, without accents. 'Mbappé' -> 'mbappe'."""
+    if not isinstance(text, str):
+        return ""
+    without_accents = unicodedata.normalize("NFKD", text).encode("ascii", "ignore").decode("ascii")
+    return without_accents.lower()
 
 
 def season_formatter(df):

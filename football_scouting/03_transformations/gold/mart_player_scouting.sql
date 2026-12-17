@@ -33,6 +33,7 @@ SELECT
   -- player
   f.player_id,
   p.player_name,
+  NULLIF(CONCAT_WS(' ', p.first_name, p.last_name), '') AS full_name,
   p.photo_url,
   p.age,
   p.birth_date,
