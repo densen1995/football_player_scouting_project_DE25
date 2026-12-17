@@ -10,7 +10,7 @@ st.title(APP_TITLE)
 
 st.image(str(IMAGE_PATH), width="stretch", alt=IMAGE_ALT)
 st.markdown(
-    "Find, profile and compare professional football players across **20-21 leagues** in Europe "
+    "Find, profile and compare professional football players across **20 leagues** in Europe "
     "and the Americas - with photos, season statistics and development over time."
     "More than just a **Hub**!!!"
 )
