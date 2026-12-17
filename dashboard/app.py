@@ -1,7 +1,6 @@
 """
 Entry point that runs as a Databricks App.
 """
-
 import streamlit as st
 
 from constants import APP_ICON, APP_TITLE, LOGO_ICON_PATH, LOGO_WIDE_PATH, PAGES

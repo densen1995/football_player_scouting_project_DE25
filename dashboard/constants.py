@@ -6,7 +6,7 @@ from typing import NamedTuple
 # ---------------------------------------------------------------------------
 # App
 # ---------------------------------------------------------------------------
-APP_TITLE = "Football Scouting and Player Analytics Platform"
+APP_TITLE = "ScoutHub"
 APP_ICON = "⚽"  # browser tab icon
 
 # ---------------------------------------------------------------------------
@@ -14,9 +14,9 @@ APP_ICON = "⚽"  # browser tab icon
 # Paths are built from this file's location, so they work wherever the app is started.
 # ---------------------------------------------------------------------------
 ASSETS_DIR = Path(__file__).parent / "assets"
-LOGO_WIDE_PATH = ASSETS_DIR / "logo_wide.svg"  # sidebar logo
-LOGO_ICON_PATH = ASSETS_DIR / "logo_icon.svg"  # top-left logo when the sidebar is closed
-IMAGE_PATH = ASSETS_DIR / "football_scouting.png"  # big picture on the Home page
+LOGO_WIDE_PATH = ASSETS_DIR / "logo_wide.svg"  
+LOGO_ICON_PATH = ASSETS_DIR / "logo_icon.svg"  
+IMAGE_PATH = ASSETS_DIR / "football_scouting.png"  
 IMAGE_ALT = "Football scouts analysing players on a big screen"
 
 NO_PHOTO = "https://media.api-sports.io/football/players/0.png"  # placeholder player photo
