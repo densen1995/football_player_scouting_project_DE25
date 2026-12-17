@@ -7,11 +7,10 @@ from typing import NamedTuple
 # App
 # ---------------------------------------------------------------------------
 APP_TITLE = "ScoutHub"
-APP_ICON = "⚽"  # browser tab icon
+APP_ICON = "⚽"  
 
 # ---------------------------------------------------------------------------
 # Images (files in dashboard/assets/ )
-# Paths are built from this file's location, so they work wherever the app is started.
 # ---------------------------------------------------------------------------
 ASSETS_DIR = Path(__file__).parent / "assets"
 LOGO_WIDE_PATH = ASSETS_DIR / "logo_wide.svg"  

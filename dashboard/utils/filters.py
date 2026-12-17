@@ -35,7 +35,7 @@ def matches_name(players, search):
 def filter_players(players, filters):
     """Applies the filters one by one. Best rated players with the most minutes come first.
 
-    Searching by name looks through ALL seasons (you are looking for a player, not a season), so a
+    Searching by name looks through ALL seasons (looks for a player, not a season), so a
     player is also found when his newest season isn't loaded yet. Without a name, one season is shown.
     """
     if filters.name:

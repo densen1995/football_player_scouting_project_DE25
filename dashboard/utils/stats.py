@@ -3,10 +3,7 @@
 
 def season_trend(history):
     """One row per season for a player: minutes, goals and assists summed, then per 90.
-
-    The counts are summed first and per 90 is calculated afterwards. Averaging per-90 values would be
-    wrong for a player with two clubs in one season: 0.50 and 0.00 is not 0.25 if he played 900 minutes
-    at one club and 90 at the other.
+    The counts are summed first and per 90 is calculated afterwards. 
     """
     trend = history.groupby("season", as_index=False).agg(
         minutes_played=("minutes_played", "sum"),
@@ -24,7 +21,7 @@ def calculate_career_totals(history):
     """Totals for one player over all loaded seasons (history = his rows of mart_player_scouting).
 
     Counts are summed. Ratios are calculated from the summed counts (not averaged), and the
-    rating is weighted by minutes - the same rules as in the gold layer.
+    rating is weighted by minutes .
     """
     minutes = history["minutes_played"].sum()
 
