@@ -8,13 +8,16 @@ from utils.data import load_gold_data
 st.title(APP_TITLE)
 
 
-st.image(str(IMAGE_PATH), width="stretch", alt=IMAGE_ALT)
 st.markdown(
     "Find, profile and compare professional football players across **20 leagues** in Europe "
     "and the Americas - with photos, season statistics and development over time."
     "More than just a **Hub**!!!"
 )
+
 st.caption("A decision-support tool: the transparent statistics support scouting, they don't replace it.")
+
+
+st.image(str(IMAGE_PATH), width="stretch", alt=IMAGE_ALT)
 
 players, teams, leagues = load_gold_data()
 
