@@ -55,12 +55,13 @@ SELECT
 FROM
   latest
 -- Data quality: API-Football sometimes puts a player's stats under a team that is not in that league
--- (e.g. "Liverpool U21" in the Premier League, "Iraq U20" in MLS). Those rows almost always have
--- 0 minutes, so they are dropped. Rows WITH minutes are kept (real stats, wrong team id in the API);
 -- their team is added to dim_team as an inferred team (is_inferred = true).
 WHERE
-  minutes_played > 0
-  OR EXISTS (
-    SELECT 1 FROM league_teams lt
-    WHERE lt.league_id = latest.league_id AND lt.season = latest.season AND lt.team_id = latest.team_id
+  league_id IN (SELECT league_id FROM football_scouting.silver.leagues)   -- only the leagues we ingest
+  AND (
+    minutes_played > 0
+    OR EXISTS (
+      SELECT 1 FROM league_teams lt
+      WHERE lt.league_id = latest.league_id AND lt.season = latest.season AND lt.team_id = latest.team_id
+    )
   );
