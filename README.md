@@ -40,7 +40,7 @@ It does not decide which player a club should sign.
 
 ## Leagues
 
-20 leagues across the target regions of the plan, loaded in this order of priority
+20 leagues across the target regions of the plan, loaded in this order of priority.
 
 
 | Region | Leagues |
