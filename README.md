@@ -57,7 +57,7 @@ rows per season: plenty for scouting, and still fast for the pipeline and the da
 ## Gold data model (star schema)
 
 
-![Gold data model](./docs/data_model.png)
+![Gold data model](football_scouting/docs/data_model.png)
 
 
 ```
