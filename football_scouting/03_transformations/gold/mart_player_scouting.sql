@@ -71,7 +71,7 @@ SELECT
   f.red_cards,
   f.rating,
   -- ratios, calculated from the additive numbers in the fact
-  LEAST(100, ROUND(f.accurate_passes / NULLIF(f.passes, 0) * 100, 1)) AS pass_accuracy_pct,
+  ROUND(f.accurate_passes / NULLIF(f.passes, 0) * 100, 1) AS pass_accuracy_pct,
   ROUND(f.duels_won / NULLIF(f.duels, 0) * 100, 1) AS duels_won_pct,
   -- "per 90 minutes" makes players with different playing time comparable
   ROUND(f.goals / NULLIF(f.minutes_played, 0) * 90, 2) AS goals_per_90,

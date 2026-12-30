@@ -44,20 +44,22 @@ SELECT
   yellow_cards,
   red_cards,
   ROUND(rating, 2) AS rating,
-  -- API-Football's season "passes.accuracy" is the AVERAGE number of accurate passes per match,
-  -- so: accurate passes= average x appearances.
+  -- API-Football's season "passes.accuracy" is the pass completion PERCENTAGE). Accurate passes = passes x % / 100.
+  -- Values outside 0-100 are treated as unknown (NULL), never shown as 100 %.
   CASE
-    WHEN passes > 0 AND passes_accuracy_raw IS NOT NULL
-      THEN LEAST(passes, CAST(ROUND(passes_accuracy_raw * appearances) AS INT))
+    WHEN passes > 0 AND passes_accuracy_raw BETWEEN 0 AND 100
+      THEN CAST(ROUND(passes * passes_accuracy_raw / 100) AS INT)
   END AS accurate_passes
   -- Only additive numbers (counts, minutes) are stored here. Ratios like pass accuracy %
   -- and per-90 stats can't be summed, so they are calculated in mart_player_scouting.
 FROM
   latest
 -- Data quality: API-Football sometimes puts a player's stats under a team that is not in that league
+-- (e.g. "Liverpool U21" in the Premier League, "Iraq U20" in MLS). Those rows almost always have
+-- 0 minutes, so they are dropped. Rows WITH minutes are kept (real stats, wrong team id in the API);
 -- their team is added to dim_team as an inferred team (is_inferred = true).
 WHERE
-  league_id IN (SELECT league_id FROM football_scouting.silver.leagues)   -- only the leagues we ingest
+  league_id IN (SELECT league_id FROM football_scouting.silver.leagues)   -- only the leagues ingested
   AND (
     minutes_played > 0
     OR EXISTS (
@@ -65,3 +67,4 @@ WHERE
       WHERE lt.league_id = latest.league_id AND lt.season = latest.season AND lt.team_id = latest.team_id
     )
   );
+

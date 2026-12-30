@@ -133,7 +133,8 @@ dashboard/
 - Recent seasons need a paid API plan (e.g. Pro, 7,500 calls/day). The free plan has ~100 calls/day
   and only some older seasons. The ingestion is resumable, so it continues on the next run when the budget is used up
 - "Live" means polling every 15-30 minutes, not millisecond streaming
-- Season `passes.accuracy` from API-Football is turned into an estimated count of accurate passes (see `fct_player_season.sql`)
+- Season `passes.accuracy` from API-Football is a pass completion percentage; it is turned into a count of accurate passes
+ (passes x % / 100, see `fct_player_season.sql`) so it can be summed over teams and seasons. Seasons 2022-2024 have no accuracy value from the API, so their pass accuracy is unknown
 - Statistics don't capture personality, tactics, injuries etc.
 
 ## Future work

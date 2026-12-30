@@ -20,10 +20,10 @@ jobs:
           python-version: "3.12"
 
       - name: Install tools
-        run: pip install ruff -r dashboard/requirements.txt
+        run: pip install ruff pytest -r dashboard/requirements.txt
 
       # Lint = look for mistakes like unused imports or undefined names.
-      # spark, dbutils and display exist inside Databricks, so we tell ruff about them.
+      # spark, dbutils and display exist inside Databricks, so ruff is told about them.
       
       # Notebooks (.ipynb) contain SQL cells, so they are skipped.
       - name: Lint Python code
@@ -33,6 +33,11 @@ jobs:
 
       - name: Check the dashboard compiles (app.py, pages, components, utils)
         run: python -m compileall -q dashboard
+
+      # Unit tests of the calculations (per 90, pass accuracy, rating, totals) and the player search.
+      # Known cases with answers checked by hand - see tests/.
+      - name: Run the unit tests
+        run: python -m pytest tests -v
 
       - name: Check no secrets file was committed
         run: test ! -f dashboard/.streamlit/secrets.toml
