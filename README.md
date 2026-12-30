@@ -88,7 +88,8 @@ rows per season: plenty for scouting, and still fast for the pipeline and the da
 - **Gold:** duplicates removed (`MAX_BY` / `QUALIFY ROW_NUMBER()` keeps the newest download);
   player stats under a team that isn't in that league's team list are dropped if they have 0 minutes,
   and kept with an inferred team (`dim_team.is_inferred`) if they have minutes,
-  plus checks in `explorations/eda_gold` (duplicates, unrealistic ages, missing dimensions)
+  plus checks in `explorations/eda_gold` (duplicates, unrealistic ages, missing dimensions),
+- **Unit Test** Pytest for statistics and player filters
 
 ## Project structure
 
@@ -107,6 +108,9 @@ docs/data_model.dbml                   gold data model - paste into dbdiagram.io
 docs/DATABRICKS_SETUP_GIT_WORKFLOW.md               step-by-step setup + scheduling
 docs/football_scouting(2).png
 .github/workflows/ci.yml               GitHub Actions: lint + checks on every push
+tests/
+conftest.py, test_filters.py           unit testing(pytest)
+test_stats.py
 ```
 
 ### Dashboard structure
